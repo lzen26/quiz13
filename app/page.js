@@ -1,65 +1,109 @@
-import Image from "next/image";
+// app/students-isr/page.js
 
-export default function Home() {
+export const revalidate = 30; // ISR: regenerasi halaman setiap 30 detik
+
+export default function MahasiswaISR() {
+  // Data mahasiswa contoh yang diperpanjang
+  const mahasiswa = [
+    { id: 1, nama: "Alice", jurusan: "Ilmu Komputer", angkatan: "Senior", ipk: 3.9 },
+    { id: 2, nama: "Bob", jurusan: "Sistem Informasi", angkatan: "Junior", ipk: 3.5 },
+    { id: 3, nama: "Charlie", jurusan: "Rekayasa Perangkat Lunak", angkatan: "Sophomore", ipk: 3.7 },
+    { id: 4, nama: "Diana", jurusan: "Data Science", angkatan: "Senior", ipk: 3.8 },
+    { id: 5, nama: "Ethan", jurusan: "Keamanan Siber", angkatan: "Freshman", ipk: 3.4 },
+    { id: 6, nama: "Fiona", jurusan: "AI & Robotika", angkatan: "Senior", ipk: 4.0 },
+    { id: 7, nama: "George", jurusan: "Grafis Komputer", angkatan: "Junior", ipk: 3.6 },
+    { id: 8, nama: "Hannah", jurusan: "Jaringan Komputer", angkatan: "Sophomore", ipk: 3.7 },
+    { id: 9, nama: "Ian", jurusan: "Rekayasa Perangkat Lunak", angkatan: "Freshman", ipk: 3.3 },
+    { id: 10, nama: "Jenna", jurusan: "Interaksi Manusia-Komputer", angkatan: "Senior", ipk: 3.85 },
+  ];
+
+  const terakhirDiperbarui = new Date().toLocaleString();
+
+  const styleKontainer = {
+    padding: "40px 20px",
+    fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+    maxWidth: "900px",
+    margin: "0 auto",
+  };
+
+  const styleJudul = {
+    textAlign: "center",
+    marginBottom: "10px",
+    color: "#333",
+  };
+
+  const styleInfo = {
+    color: "#666",
+    fontSize: "0.9rem",
+    textAlign: "center",
+    marginBottom: "20px",
+  };
+
+  const styleTanggal = {
+    textAlign: "center",
+    marginBottom: "30px",
+    fontWeight: "500",
+  };
+
+  const styleTabel = {
+    width: "100%",
+    borderCollapse: "separate",
+    borderSpacing: "0 10px",
+    boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+  };
+
+  const styleTH = {
+    backgroundColor: "#0070f3",
+    color: "white",
+    padding: "12px 15px",
+    textAlign: "left",
+    borderTopLeftRadius: "8px",
+    borderTopRightRadius: "8px",
+    fontWeight: "600",
+    fontSize: "1rem",
+  };
+
+  const styleTD = {
+    padding: "12px 15px",
+    backgroundColor: "white",
+    borderBottom: "10px solid transparent",
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div style={styleKontainer}>
+      <h1 style={styleJudul}>Halaman Mahasiswa ISR</h1>
+
+      <p style={styleInfo}>
+        Halaman ini otomatis diperbarui setiap 30 detik.
+      </p>
+
+      <p style={styleTanggal}>
+        <strong>Terakhir Diperbarui:</strong> {terakhirDiperbarui}
+      </p>
+
+      <table style={styleTabel}>
+        <thead>
+          <tr>
+            <th style={styleTH}>ID</th>
+            <th style={styleTH}>Nama</th>
+            <th style={styleTH}>Jurusan</th>
+            <th style={styleTH}>Angkatan</th>
+            <th style={styleTH}>IPK</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {mahasiswa.map(({ id, nama, jurusan, angkatan, ipk }) => (
+            <tr key={id} style={{ borderRadius: "8px", boxShadow: "0 1px 4px rgba(0,0,0,0.1)" }}>
+              <td style={styleTD}>{id}</td>
+              <td style={styleTD}>{nama}</td>
+              <td style={styleTD}>{jurusan}</td>
+              <td style={styleTD}>{angkatan}</td>
+              <td style={styleTD}>{ipk.toFixed(2)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
